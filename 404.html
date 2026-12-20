@@ -1,145 +1,447 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>404 Not Found</title>
-<link rel="icon" href="https://gamez-for-fun.github.io/-/logo.png" />
-<script src="https://code.jquery.com/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
-<style>
-  html, body {
-    height: 100%; margin: 0; padding: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #10002b, #240046, #3c096c, #5a189a);
-    background-size: 400% 400%;
-    animation: gradientAnimation 15s ease infinite;
-    color: #e0aaff;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-  }
-  @keyframes gradientAnimation {
-    0% {background-position: 0% 50%;}
-    50% {background-position: 100% 50%;}
-    100% {background-position: 0% 50%;}
-  }
-  .loader-overlay {
-    position: fixed; inset: 0;
-    background: linear-gradient(135deg, #10002b, #240046, #3c096c, #5a189a);
-    background-size: 400% 400%;
-    animation: gradientAnimation 15s ease infinite;
-    display: flex; justify-content: center; align-items: center;
-    z-index: 9999;
-  }
-  .loader {
-    height: 100px; aspect-ratio: 1; position: relative;
-    clip-path: polygon(
-      100% 50%,82.89% 61.97%,88.3% 82.14%,67.5% 80.31%,
-      58.68% 99.24%,43.92% 84.47%,25% 93.3%,23.19% 72.5%,
-      3.02% 67.1%,15% 50%,3.02% 32.9%,23.19% 27.5%,25% 6.7%,
-      43.92% 15.53%,58.68% 0.76%,67.5% 19.69%,88.3% 17.86%,
-      82.89% 38.03%,100% 50%,82.89% 61.97%,73.02% 58.38%,
-      85% 50%,73.02% 41.62%,76.81% 27.5%,62.25% 28.78%,
-      56.08% 15.53%,45.75% 25.87%,32.5% 19.69%,31.23% 34.25%,
-      17.11% 38.03%,25.5% 50%,17.11% 61.97%,31.23% 65.75%,
-      32.5% 80.31%,45.75% 74.13%,56.08% 84.47%,62.25% 71.22%,
-      76.81% 72.5%,73.02% 58.38%,85% 50%);
-    animation: l8-0 1.5s linear infinite alternate;
-    filter: blur(12px);
-  }
-  .loader:before {
-    content: "";
-    position: absolute; inset: 0;
-    background: conic-gradient(
-      #0000 35%,#7b2cbf,#9d4edd,#c77dff,#e0aaff,#0000 65%
-    );
-    animation: l8-1 2s linear infinite;
-  }
-  @keyframes l8-0 { to {clip-path: polygon(
-    100% 50%,96.98% 67.1%,88.3% 82.14%,75% 93.3%,58.68% 99.24%,
-    41.32% 99.24%,25% 93.3%,11.7% 82.14%,3.02% 67.1%,0% 50%,
-    3.02% 32.9%,11.7% 17.86%,25% 6.7%,41.32% 0.76%,58.68% 0.76%,
-    75% 6.7%,88.3% 17.86%,96.98% 32.9%,100% 50%,96.98% 67.1%,
-    85.71% 63%,88% 50%,85.71% 37%,79.11% 25.57%,69% 17.09%,
-    56.6% 12.58%,43.4% 12.58%,31% 17.09%,20.89% 25.57%,14.29% 37%,
-    12% 50%,14.29% 63%,20.89% 74.43%,31% 82.91%,43.4% 87.42%,
-    56.6% 87.42%,69% 82.91%,79.11% 74.43%,85.71% 63%,88% 50%);
-  }}
-  @keyframes l8-1 { to { rotate: 1turn; } }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 40px;
-    color: #e0aaff;
-    text-align: center;
-  }
-  main h1 {
-    font-size: 6rem;
-    margin-bottom: 0.5rem;
-  }
-  main p {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  main a {
-    font-size: 1.2rem;
-    color: #c77dff;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  main a:hover {
-    color: #9d4edd;
-  }
+  <title>404 Not Found</title>
+  <link rel="icon" href="https://gamez-for-fun.github.io/-/logo.png">
+  <meta name="theme-color" content="#17130f">
 
-  .footer {
-    position: fixed;
-    left: 0; bottom: 0;
-    width: 100%;
-    background: rgba(36, 0, 70, 0.9);
-    color: #e0aaff;
-    text-align: center;
-    padding: 12px 8px;
-    font-size: 14px;
-    box-shadow: 0 -2px 5px rgba(16, 0, 43, 0.8);
-    z-index: 10000;
-  }
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #17130f;
+      --surface: #201a14;
+      --surface-hover: #2a2118;
+      --text: #eadfcf;
+      --muted: #9c8b75;
+      --accent: #d3ae72;
+      --accent-light: #ead1a2;
+      --border: rgba(211, 174, 114, .15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      scrollbar-color: #675139 var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    /* LOADER */
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      background: var(--bg);
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+
+    .loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-symbol {
+      width: 43px;
+      height: 43px;
+      border: 2px solid rgba(211, 174, 114, .15);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-word {
+      color: var(--accent);
+      font-family: "Fraunces", serif;
+      font-size: 23px;
+      letter-spacing: .04em;
+      animation: wordFade .8s ease infinite alternate;
+    }
+
+    @keyframes wordFade {
+      from { opacity: .45; }
+      to { opacity: 1; }
+    }
+
+    .loader-caption {
+      color: var(--muted);
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    /* PAGE HEADER */
+
+    header {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 27px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      text-decoration: none;
+      font-family: "Fraunces", serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--accent);
+      font-family: "DM Mono", monospace;
+      font-size: 14px;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* ERROR CONTENT */
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 24px 100px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    main.loaded {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .error-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 23px;
+      color: var(--accent);
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .error-eyebrow::before,
+    .error-eyebrow::after {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .error-code {
+      margin: 0;
+      color: var(--accent);
+      font-family: "Fraunces", serif;
+      font-size: clamp(100px, 23vw, 190px);
+      font-weight: 500;
+      letter-spacing: -.09em;
+      line-height: .95;
+    }
+
+    .error-title {
+      margin: 28px 0 0;
+      font-family: "Fraunces", serif;
+      font-size: clamp(26px, 5vw, 39px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+    }
+
+    .error-description {
+      max-width: 410px;
+      margin: 15px 0 30px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* HOME BUTTON */
+
+    .home-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 49px;
+      padding: 0 23px;
+      border: 1px solid var(--accent);
+      border-radius: 13px;
+      background: var(--accent);
+      color: #20170d;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+
+    .home-button:hover {
+      transform: translateY(-3px);
+      background: var(--accent-light);
+      box-shadow: 0 9px 25px rgba(211, 174, 114, .13);
+    }
+
+    .home-button span {
+      font-size: 17px;
+      transition: transform .25s ease;
+    }
+
+    .home-button:hover span {
+      transform: translateX(-3px);
+    }
+
+    .error-hint {
+      margin-top: 32px;
+      color: #766752;
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    /* FOOTER */
+
+    footer {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 22px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .palette-heart {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .footer-credit strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    #time {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 600px) {
+      header,
+      footer {
+        width: calc(100% - 30px);
+      }
+
+      header {
+        padding: 20px 0;
+      }
+
+      .header-note {
+        font-size: 8px;
+      }
+
+      main {
+        padding: 65px 20px 80px;
+      }
+
+      .error-description {
+        font-size: 13px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="loader-overlay"><div class="loader"></div></div>
+  <!-- LOADING SCREEN -->
 
-<main>
-  <h1>404</h1>
-  <p>Oops! The page you requested was not found.</p>
-  <p><a href="/">Return to Home</a></p>
-</main>
+  <div class="loader-overlay" id="loader">
+    <div class="loader-symbol"></div>
+    <div class="loader-word" id="loader-word">fun</div>
+    <div class="loader-caption">A little moment...</div>
+  </div>
 
-<footer class="footer">
-  <span id="time"></span>
-  <div data-tf-live="01K7WK4VEAFJ0FEF1XM1N08WB6"></div>
-  <script src="//embed.typeform.com/next/embed.js"></script>
-</footer>
+  <!-- HEADER -->
 
-<script>
-  setTimeout(() => {
-    document.querySelector('.loader-overlay').style.display = 'none';
-    document.querySelector('main').style.display = 'flex';
-  }, 5000);
+  <header>
+    <a class="brand" href="/">
+      <span class="brand-mark">G</span>
+      <span>Gamez for Fun</span>
+    </a>
 
-  function updateTime() {
-    const now = new Date();
-    const h = now.getHours().toString().padStart(2,'0');
-    const m = now.getMinutes().toString().padStart(2,'0');
-    document.getElementById('time').textContent = h + ':' + m;
-  }
-  updateTime();
-  setInterval(updateTime, 1000);
-</script>
+    <span class="header-note">A place to play · Est. 2023</span>
+  </header>
+
+  <!-- 404 CONTENT -->
+
+  <main id="main">
+    <div class="error-eyebrow">A little detour</div>
+
+    <h1 class="error-code">404</h1>
+
+    <h2 class="error-title">Well, this is awkward.</h2>
+
+    <p class="error-description">
+      Looks like this page wandered off somewhere.
+      It might have been moved, deleted, or perhaps it never existed.
+    </p>
+
+    <a class="home-button" href="/">
+      <span>←</span>
+      Back to home
+    </a>
+
+    <div class="error-hint">
+      ERROR_CODE: PAGE_NOT_FOUND
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <span class="footer-credit">
+      Made with
+      <svg class="palette-heart" viewBox="0 0 32 30" aria-label="golden heart" role="img">
+        <path
+          d="M16 28S2 19.5 2 10.5C2 4.1 10.1 1 16 8.2 21.9 1 30 4.1 30 10.5 30 19.5 16 28 16 28Z"
+          fill="#d3ae72"
+        />
+      </svg>
+      by <strong>buoya</strong> and tested by Awitax.
+    </span>
+
+    <span id="time"></span>
+
+    <div data-tf-live="01K7WK4VEAFJ0FEF1XM1N08WB6"></div>
+  </footer>
+
+  <script src="https://embed.typeform.com/next/embed.js"></script>
+
+  <script>
+    /* CLOCK */
+
+    function updateTime() {
+      const now = new Date();
+
+      document.getElementById("time").textContent =
+        now.getHours().toString().padStart(2, "0") + ":" +
+        now.getMinutes().toString().padStart(2, "0");
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    /* MULTILINGUAL LOADER */
+
+    const loaderWords = [
+      "fun",
+      "diversión",
+      "divertissement",
+      "dibertsioa",
+      "divertimento",
+      "diversão",
+      "plezier"
+    ];
+
+    const loader = document.getElementById("loader");
+    const loaderWord = document.getElementById("loader-word");
+    const main = document.getElementById("main");
+
+    let wordIndex = 0;
+
+    const wordInterval = setInterval(() => {
+      wordIndex = (wordIndex + 1) % loaderWords.length;
+      loaderWord.textContent = loaderWords[wordIndex];
+    }, 350);
+
+    setTimeout(() => {
+      clearInterval(wordInterval);
+      loaderWord.textContent = "ready";
+
+      setTimeout(() => {
+        loader.classList.add("hidden");
+        main.classList.add("loaded");
+      }, 350);
+    }, 1500);
+  </script>
 
 </body>
 </html>
